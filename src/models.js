@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const userSchema=new mongoose.Schema({name:{type:String,required:true,trim:true},email:{type:String,required:true,unique:true,lowercase:true,trim:true},password:{type:String,required:true,select:false}},{timestamps:true});
+const interviewSchema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},role:{type:String,required:true},difficulty:{type:String,required:true},totalQuestions:{type:Number,required:true},questions:[{question:String,answer:String,evaluation:mongoose.Schema.Types.Mixed}],status:{type:String,enum:['in-progress','completed'],default:'in-progress'},overallScore:Number,report:mongoose.Schema.Types.Mixed},{timestamps:true});
+const promptTestSchema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},version:Number,input:mongoose.Schema.Types.Mixed,prompt:String,response:mongoose.Schema.Types.Mixed,notes:String},{timestamps:true});
+export const User=mongoose.model('User',userSchema);export const Interview=mongoose.model('Interview',interviewSchema);export const PromptTest=mongoose.model('PromptTest',promptTestSchema);
